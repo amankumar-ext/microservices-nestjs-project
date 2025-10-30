@@ -1,237 +1,268 @@
-# Microservices Learning Project
+# 🚀 Microservices Architecture with NestJS
 
-This project was created to understand how microservices architecture works in practice. It demonstrates a complete microservices ecosystem using NestJS, managed with Turborepo for efficient development and deployment.
-
-## 🎯 Project Purpose
-
-This is a learning project designed to explore and understand:
-
-- Microservices architecture patterns
-- Service-to-service communication
-- API Gateway implementation
-- Monorepo management with Turborepo
-- NestJS framework for building scalable Node.js applications
+A complete microservices architecture built with **NestJS**, **TypeScript**, and **Turbo** monorepo structure. This project demonstrates modern microservices patterns including API Gateway, service-to-service communication, and proper module organization.
 
 ## 🏗️ Architecture Overview
 
-The project implements a typical e-commerce microservices architecture with the following components:
-
 ```
-┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
-│   API Gateway   │────│   User Service   │    │ Product Service │
-│    (Port 3001)  │    │   (Port 4001)    │    │   (Port 4002)   │
-└─────────────────┘    └──────────────────┘    └─────────────────┘
-         │
-         └─────────────────────────────────────────────────────────
-                                │
-                    ┌──────────────────┐
-                    │  Order Service   │
-                    │   (Port 4003)    │
-                    └──────────────────┘
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   API Gateway   │    │   User Service  │    │  Order Service  │
+│    Port: 3001   │────│    Port: 4003   │    │    Port: 4001   │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+         │                                              │
+         │              ┌─────────────────┐             │
+         └──────────────│ Product Service │─────────────┘
+                        │    Port: 4002   │
+                        └─────────────────┘
 ```
 
 ## 📦 Services
 
-### 🚪 API Gateway (`apps/api-gateway`)
-
+### 🌐 API Gateway (`apps/api-gateway`)
 - **Port**: 3001
 - **Purpose**: Central entry point for all client requests
 - **Features**:
-  - Routes requests to appropriate microservices
-  - Handles cross-cutting concerns (authentication, logging, rate limiting)
-  - Service discovery and load balancing
+  - Request routing to appropriate microservices
+  - HTTP service integration for inter-service communication
+  - Comprehensive error handling
+  - Type-safe parameter validation
 
-### 👤 User Service (`apps/user-service`)
-
-- **Port**: 4001
-- **Purpose**: Manages user accounts and authentication
-- **Features**:
-  - User registration and login
-  - Profile management
-  - User authentication and authorization
-
-### 📦 Product Service (`apps/product-service`)
-
-- **Port**: 4002
-- **Purpose**: Manages product catalog and inventory
-- **Features**:
-  - Product CRUD operations
-  - Inventory management
-  - Product search and filtering
-
-### 🛒 Order Service (`apps/order-service`)
-
+### 👥 User Service (`apps/user-service`)
 - **Port**: 4003
-- **Purpose**: Handles order processing and management
-- **Features**:
-  - Order creation and processing
-  - Order history and tracking
-  - Integration with user and product services
+- **Purpose**: User management and authentication
+- **Endpoints**:
+  - `GET /users` - Get all users
+  - `GET /users/:id` - Get user by ID
+  - `POST /users` - Create new user
 
-## 🛠️ Technology Stack
+### 📦 Order Service (`apps/order-service`)
+- **Port**: 4001
+- **Purpose**: Order processing and management
+- **Status**: Basic structure implemented
 
-- **Framework**: [NestJS](https://nestjs.com/) - A progressive Node.js framework
-- **Language**: [TypeScript](https://www.typescriptlang.org/) - For type safety and better development experience
-- **Monorepo**: [Turborepo](https://turborepo.com/) - For efficient build system and task running
-- **Package Manager**: npm with workspaces
-- **Testing**: Jest for unit and integration testing
-- **Linting**: ESLint with Prettier for code formatting
+### 🛍️ Product Service (`apps/product-service`)
+- **Port**: 4002
+- **Purpose**: Product catalog and inventory management
+- **Status**: Basic structure implemented
+
+## 🛠️ Tech Stack
+
+- **Framework**: [NestJS](https://nestjs.com/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Monorepo**: [Turbo](https://turbo.build/)
+- **HTTP Client**: [@nestjs/axios](https://docs.nestjs.com/techniques/http-module)
+- **Validation**: [class-validator](https://github.com/typestack/class-validator)
+- **Testing**: [Jest](https://jestjs.io/)
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-
-- Node.js >= 18
-- npm >= 10.9.2
+- Node.js (v18 or higher)
+- npm or yarn
+- Git
 
 ### Installation
 
 1. **Clone the repository**
-
    ```bash
-   git clone <repository-url>
-   cd microserviceproject1
+   git clone https://github.com/amankumar-ext/microservices-nestjs-project.git
+   cd microservices-nestjs-project
    ```
 
 2. **Install dependencies**
-
    ```bash
    npm install
    ```
 
-3. **Install dependencies for all services**
+3. **Start all services**
    ```bash
-   # This will install dependencies for all apps and packages
-   npm run build
+   # Start User Service (Port 4003)
+   npm run dev --workspace=apps/user-service
+
+   # Start API Gateway (Port 3001)
+   npm run dev --workspace=apps/api-gateway
+
+   # Start Order Service (Port 4001)
+   npm run dev --workspace=apps/order-service
+
+   # Start Product Service (Port 4002)
+   npm run dev --workspace=apps/product-service
    ```
 
-### Running the Services
-
-#### Development Mode
-
-**Run all services simultaneously:**
+### Alternative: Start Individual Services
 
 ```bash
+# User Service
+cd apps/user-service
+npm run start:dev
+
+# API Gateway
+cd apps/api-gateway
+npm run start:dev
+
+# Order Service
+cd apps/order-service
+npm run start:dev
+
+# Product Service
+cd apps/product-service
 npm run start:dev
 ```
 
-**Run individual services:**
+## 🧪 Testing the Services
 
+### Direct Service Access
 ```bash
-# API Gateway
-cd apps/api-gateway && npm run start:dev
+# User Service (Direct)
+curl http://localhost:4003/users
+curl http://localhost:4003/users/1
 
-# User Service
-cd apps/user-service && npm run start:dev
+# Order Service (Direct)
+curl http://localhost:4001/orders
 
-# Product Service
-cd apps/product-service && npm run start:dev
-
-# Order Service
-cd apps/order-service && npm run start:dev
+# Product Service (Direct)
+curl http://localhost:4002/products
 ```
 
-#### Production Mode
-
+### Through API Gateway
 ```bash
-# Build all services
-npm run build
-
-# Start all services
-npm run start:prod
+# Users through API Gateway
+curl http://localhost:3001/users
+curl http://localhost:3001/users/1
 ```
 
-## 📝 Available Scripts
+## 📁 Project Structure
 
-### Root Level Scripts
+```
+microservices-nestjs-project/
+├── apps/
+│   ├── api-gateway/          # API Gateway service
+│   │   ├── src/
+│   │   │   ├── modules/
+│   │   │   │   └── user-service/
+│   │   │   ├── app.module.ts
+│   │   │   └── main.ts
+│   │   └── package.json
+│   ├── user-service/         # User management service
+│   │   ├── src/
+│   │   │   ├── users/
+│   │   │   ├── app.module.ts
+│   │   │   └── main.ts
+│   │   └── package.json
+│   ├── order-service/        # Order processing service
+│   └── product-service/      # Product catalog service
+├── packages/
+│   ├── eslint-config/        # Shared ESLint configuration
+│   ├── typescript-config/    # Shared TypeScript configuration
+│   └── ui/                   # Shared UI components
+├── package.json              # Root package.json
+└── turbo.json               # Turbo configuration
+```
 
-- `npm run dev` - Start all services in development mode
-- `npm run build` - Build all services
-- `npm run lint` - Lint all services
-- `npm run format` - Format code using Prettier
-- `npm run start:dev` - Start all services in development mode
+## 🔧 Development
 
-### Service Level Scripts (available in each service directory)
+### Adding New Services
 
-- `npm run start` - Start the service
-- `npm run start:dev` - Start in development mode with hot reload
-- `npm run start:debug` - Start in debug mode
-- `npm run build` - Build the service
-- `npm run test` - Run unit tests
-- `npm run test:e2e` - Run end-to-end tests
-- `npm run lint` - Lint the service code
+1. Create a new NestJS application:
+   ```bash
+   cd apps/
+   nest new your-service-name
+   ```
 
-## 🔧 Development Tools
+2. Update the service port in `main.ts`
+3. Add service integration to API Gateway
+4. Update `turbo.json` and root `package.json`
 
-This project includes several development tools for maintaining code quality:
+### Inter-Service Communication
 
-- **TypeScript**: Static type checking across all services
-- **ESLint**: Code linting with consistent rules
-- **Prettier**: Code formatting for consistent style
-- **Jest**: Testing framework for unit and integration tests
-- **Turborepo**: Efficient task running and caching
+Services communicate via HTTP using the `@nestjs/axios` module:
 
-## 📚 Learning Outcomes
+```typescript
+// In API Gateway
+@Injectable()
+export class UserService {
+  constructor(private readonly httpService: HttpService) {}
 
-Through this project, you can learn:
-
-1. **Microservices Patterns**:
-   - Service decomposition
-   - Database per service
-   - API Gateway pattern
-   - Service discovery
-
-2. **NestJS Framework**:
-   - Dependency injection
-   - Decorators and modules
-   - Controllers and services
-   - Middleware and guards
-
-3. **Monorepo Management**:
-   - Shared dependencies
-   - Cross-service development
-   - Build optimization with Turborepo
-
-4. **Development Best Practices**:
-   - TypeScript for type safety
-   - Testing strategies
-   - Code organization
-   - Configuration management
-
-## 🔗 Service Communication
-
-Services communicate through HTTP REST APIs. The API Gateway acts as the central hub, routing requests to appropriate services based on the endpoint patterns.
+  getUsers(): Observable<any> {
+    return this.httpService.get('http://localhost:4003/users').pipe(
+      map(response => response.data),
+      catchError(error => {
+        // Handle errors
+        return throwError(() => new HttpException(
+          'Service unavailable',
+          HttpStatus.SERVICE_UNAVAILABLE
+        ));
+      })
+    );
+  }
+}
+```
 
 ## 🧪 Testing
-
-Each service includes comprehensive testing setup:
 
 ```bash
 # Run tests for all services
 npm run test
 
 # Run tests for specific service
-cd apps/user-service && npm run test
+npm run test --workspace=apps/user-service
 
 # Run e2e tests
-npm run test:e2e
+npm run test:e2e --workspace=apps/api-gateway
 ```
 
-## 📖 Further Learning
+## 🚀 Deployment
 
-To extend this project, consider implementing:
+### Docker (Coming Soon)
+- Individual Dockerfiles for each service
+- Docker Compose for local development
+- Kubernetes manifests for production
 
-- Database integration (PostgreSQL, MongoDB)
-- Message queues (RabbitMQ, Apache Kafka)
-- Service mesh (Istio)
-- Containerization (Docker, Kubernetes)
-- Monitoring and logging (Prometheus, ELK stack)
-- Circuit breakers and resilience patterns
+### Environment Variables
+Create `.env` files for each service:
+
+```env
+# API Gateway
+PORT=3001
+USER_SERVICE_URL=http://localhost:4003
+ORDER_SERVICE_URL=http://localhost:4001
+PRODUCT_SERVICE_URL=http://localhost:4002
+
+# User Service
+PORT=4003
+DATABASE_URL=your_database_url
+
+# Order Service
+PORT=4001
+DATABASE_URL=your_database_url
+
+# Product Service
+PORT=4002
+DATABASE_URL=your_database_url
+```
 
 ## 🤝 Contributing
 
-This is a learning project. Feel free to experiment, add new features, or improve existing ones to deepen your understanding of microservices architecture.
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-## 📄 License
+## 📝 License
 
-This project is for educational purposes.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- [NestJS](https://nestjs.com/) - Progressive Node.js framework
+- [Turbo](https://turbo.build/) - High-performance build system
+- [TypeScript](https://www.typescriptlang.org/) - Typed JavaScript
+
+## 📞 Support
+
+If you have any questions or need help with setup, please open an issue on GitHub.
+
+---
+
+**Happy Coding! 🎉**
