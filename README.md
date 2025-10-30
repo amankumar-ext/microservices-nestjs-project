@@ -1,135 +1,237 @@
-# Turborepo starter
+# Microservices Learning Project
 
-This Turborepo starter is maintained by the Turborepo core team.
+This project was created to understand how microservices architecture works in practice. It demonstrates a complete microservices ecosystem using NestJS, managed with Turborepo for efficient development and deployment.
 
-## Using this example
+## 🎯 Project Purpose
 
-Run the following command:
+This is a learning project designed to explore and understand:
 
-```sh
-npx create-turbo@latest
-```
+- Microservices architecture patterns
+- Service-to-service communication
+- API Gateway implementation
+- Monorepo management with Turborepo
+- NestJS framework for building scalable Node.js applications
 
-## What's inside?
+## 🏗️ Architecture Overview
 
-This Turborepo includes the following packages/apps:
-
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
+The project implements a typical e-commerce microservices architecture with the following components:
 
 ```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│   API Gateway   │────│   User Service   │    │ Product Service │
+│    (Port 3001)  │    │   (Port 4001)    │    │   (Port 4002)   │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+         │
+         └─────────────────────────────────────────────────────────
+                                │
+                    ┌──────────────────┐
+                    │  Order Service   │
+                    │   (Port 4003)    │
+                    └──────────────────┘
 ```
 
-You can build a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
+## 📦 Services
 
+### 🚪 API Gateway (`apps/api-gateway`)
+
+- **Port**: 3001
+- **Purpose**: Central entry point for all client requests
+- **Features**:
+  - Routes requests to appropriate microservices
+  - Handles cross-cutting concerns (authentication, logging, rate limiting)
+  - Service discovery and load balancing
+
+### 👤 User Service (`apps/user-service`)
+
+- **Port**: 4001
+- **Purpose**: Manages user accounts and authentication
+- **Features**:
+  - User registration and login
+  - Profile management
+  - User authentication and authorization
+
+### 📦 Product Service (`apps/product-service`)
+
+- **Port**: 4002
+- **Purpose**: Manages product catalog and inventory
+- **Features**:
+  - Product CRUD operations
+  - Inventory management
+  - Product search and filtering
+
+### 🛒 Order Service (`apps/order-service`)
+
+- **Port**: 4003
+- **Purpose**: Handles order processing and management
+- **Features**:
+  - Order creation and processing
+  - Order history and tracking
+  - Integration with user and product services
+
+## 🛠️ Technology Stack
+
+- **Framework**: [NestJS](https://nestjs.com/) - A progressive Node.js framework
+- **Language**: [TypeScript](https://www.typescriptlang.org/) - For type safety and better development experience
+- **Monorepo**: [Turborepo](https://turborepo.com/) - For efficient build system and task running
+- **Package Manager**: npm with workspaces
+- **Testing**: Jest for unit and integration testing
+- **Linting**: ESLint with Prettier for code formatting
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js >= 18
+- npm >= 10.9.2
+
+### Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone <repository-url>
+   cd microserviceproject1
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   npm install
+   ```
+
+3. **Install dependencies for all services**
+   ```bash
+   # This will install dependencies for all apps and packages
+   npm run build
+   ```
+
+### Running the Services
+
+#### Development Mode
+
+**Run all services simultaneously:**
+
+```bash
+npm run start:dev
 ```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+**Run individual services:**
+
+```bash
+# API Gateway
+cd apps/api-gateway && npm run start:dev
+
+# User Service
+cd apps/user-service && npm run start:dev
+
+# Product Service
+cd apps/product-service && npm run start:dev
+
+# Order Service
+cd apps/order-service && npm run start:dev
 ```
 
-### Develop
+#### Production Mode
 
-To develop all apps and packages, run the following command:
+```bash
+# Build all services
+npm run build
 
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
+# Start all services
+npm run start:prod
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
+## 📝 Available Scripts
 
+### Root Level Scripts
+
+- `npm run dev` - Start all services in development mode
+- `npm run build` - Build all services
+- `npm run lint` - Lint all services
+- `npm run format` - Format code using Prettier
+- `npm run start:dev` - Start all services in development mode
+
+### Service Level Scripts (available in each service directory)
+
+- `npm run start` - Start the service
+- `npm run start:dev` - Start in development mode with hot reload
+- `npm run start:debug` - Start in debug mode
+- `npm run build` - Build the service
+- `npm run test` - Run unit tests
+- `npm run test:e2e` - Run end-to-end tests
+- `npm run lint` - Lint the service code
+
+## 🔧 Development Tools
+
+This project includes several development tools for maintaining code quality:
+
+- **TypeScript**: Static type checking across all services
+- **ESLint**: Code linting with consistent rules
+- **Prettier**: Code formatting for consistent style
+- **Jest**: Testing framework for unit and integration tests
+- **Turborepo**: Efficient task running and caching
+
+## 📚 Learning Outcomes
+
+Through this project, you can learn:
+
+1. **Microservices Patterns**:
+   - Service decomposition
+   - Database per service
+   - API Gateway pattern
+   - Service discovery
+
+2. **NestJS Framework**:
+   - Dependency injection
+   - Decorators and modules
+   - Controllers and services
+   - Middleware and guards
+
+3. **Monorepo Management**:
+   - Shared dependencies
+   - Cross-service development
+   - Build optimization with Turborepo
+
+4. **Development Best Practices**:
+   - TypeScript for type safety
+   - Testing strategies
+   - Code organization
+   - Configuration management
+
+## 🔗 Service Communication
+
+Services communicate through HTTP REST APIs. The API Gateway acts as the central hub, routing requests to appropriate services based on the endpoint patterns.
+
+## 🧪 Testing
+
+Each service includes comprehensive testing setup:
+
+```bash
+# Run tests for all services
+npm run test
+
+# Run tests for specific service
+cd apps/user-service && npm run test
+
+# Run e2e tests
+npm run test:e2e
 ```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
+## 📖 Further Learning
 
-### Remote Caching
+To extend this project, consider implementing:
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+- Database integration (PostgreSQL, MongoDB)
+- Message queues (RabbitMQ, Apache Kafka)
+- Service mesh (Istio)
+- Containerization (Docker, Kubernetes)
+- Monitoring and logging (Prometheus, ELK stack)
+- Circuit breakers and resilience patterns
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+## 🤝 Contributing
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
+This is a learning project. Feel free to experiment, add new features, or improve existing ones to deepen your understanding of microservices architecture.
 
-```
-cd my-turborepo
+## 📄 License
 
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.com/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.com/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.com/docs/reference/configuration)
-- [CLI Usage](https://turborepo.com/docs/reference/command-line-reference)
+This project is for educational purposes.
